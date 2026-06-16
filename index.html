@@ -15,11 +15,11 @@
 							<form action="" id="inputform">
 								<div class="form-group">
 									<label for="title" class="font-weight-bold">Title*</label>
-									<input type="text" class="form-control" id="title">
+									<input type="text" required class="form-control" id="title">
 								</div>
 								<div class="form-group">
 									<label for="userId" class="font-weight-bold">UserId*</label>
-									<select class="form-control" id="userId">
+									<select class="form-control" required id="userId">
 										<option value="1">1</option>
 										<option value="2">2</option>
 										<option value="3">3</option>
@@ -34,9 +34,9 @@
 								</div>
 								<div class="form-group">
 									<label for="task" class="font-weight-bold">Is Completed?</label>
-									<select class="form-control" id="task">
+									<select class="form-control" required id="task">
 										<option value="select">Select</option>
-										<option value=true class="text-primary ">Completed!!</option>
+										<option value=true class="text-primary">Completed!!</option>
 										<option value=false class="text-danger">Not Completed!!</option>
 									</select>
 								</div>
@@ -68,14 +68,7 @@
 									</tr>
 								</thead>
 								<tbody id="todocontainer">
-									<!-- <tr>
-										<td></td>
-										<td></td>
-										<td></td>
-										<td></td>
-										<td></td>
-										<td></td>
-									</tr> -->
+									
 								</tbody>
 							</table>
 						</div>
@@ -85,6 +78,12 @@
 			
 				
 			
+		</div>
+
+		<div class="spinner d-none" id="spinner">
+			<div class="spinner-border text-secondary" role="status">
+  				<span class="sr-only">Loading...</span>
+			</div>
 		</div>
 
 		

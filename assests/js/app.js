@@ -6,6 +6,8 @@ const task = document.getElementById('task')
 const Submit = document.getElementById('Submit')
 const Update = document.getElementById('Update')
 const todocontainer = document.getElementById('todocontainer')
+const spinner = document.getElementById('spinner')
+
 
 let todoArr =[]
 
@@ -23,6 +25,8 @@ function snackbar(msg,icon){
 }
 
 function gettodo(){
+    spinner.classList.remove('d-none')
+
     let Post_url = `${Base_url}/todos`
 
     let xhr = new XMLHttpRequest()
@@ -38,6 +42,9 @@ function gettodo(){
             createtodolist(todoArr.reverse())
 
         }
+
+        spinner.classList.add('d-none')
+
     }
 
 
@@ -89,6 +96,8 @@ function createtodolist(arr){
 
 
 function onsubmit(ele){
+    spinner.classList.remove('d-none')
+
     ele.preventDefault()
 
     let newtodo ={
@@ -113,7 +122,12 @@ function onsubmit(ele){
 
             createnewtodo(newtodo,res)
         }
+
+        spinner.classList.add('d-none')
+
     }
+
+
 }
 
 
@@ -135,11 +149,13 @@ function createnewtodo(newtodo,res){
 
     inputform.reset()
 
-        snackbar(`The TODO Item id ${res.id} is Updated Successfully!!!`,'success')
+    snackbar(`The TODO Item id ${res.id} is Updated Successfully!!!`,'success')
 }
 
 
 function OnEdit(ele){
+    spinner.classList.remove('d-none')
+
     let editId = ele.closest('tr').id
 
     localStorage.setItem('EditId',editId)
@@ -165,13 +181,18 @@ function OnEdit(ele){
 
 
         }
+    spinner.classList.add('d-none')
+
     }
+
 
 
 }
 
 
 function onupdate(){
+    spinner.classList.remove('d-none')
+
     let updateId = localStorage.getItem('EditId')
 
     let updateObj ={
@@ -206,7 +227,14 @@ function onupdate(){
          snackbar(`The TODO Item id ${updateId} is Updated Successfully!!!`,'success')
 
         }
+
+
+     spinner.classList.add('d-none')
+
     }
+
+    
+
 
 
 }
@@ -214,24 +242,44 @@ function onupdate(){
 
 function Onremove(ele){
     let removeId = ele.closest('tr').id
+    spinner.classList.remove('d-none')
 
-    let removeUrl = `${Base_url}/todos/${removeId}`
 
-    let xhr = new XMLHttpRequest()
+    Swal.fire({
+    title: "Are you sure?",
+    text: "You won't be able to revert this!",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#3085d6",
+    cancelButtonColor: "#d33",
+    confirmButtonText: "Yes, delete it!"
+    }).then((result) => {
+        if (result.isConfirmed) {
+                    
+            let removeUrl = `${Base_url}/todos/${removeId}`
 
-    xhr.open('DELETE',removeUrl)
+            let xhr = new XMLHttpRequest()
 
-    xhr.send(null)
+            xhr.open('DELETE',removeUrl)
 
-    xhr.onload = function (){
-        if(xhr.status >= 200 && xhr.status <= 299){
+            xhr.send(null)
 
-            ele.closest('tr').remove()
-         snackbar(`The TODO Item id ${removeId} is Updated Successfully!!!`,'success')
-            
+            xhr.onload = function (){
+                if(xhr.status >= 200 && xhr.status <= 299){
+
+                    ele.closest('tr').remove()
+                snackbar(`The TODO Item id ${removeId} is Updated Successfully!!!`,'success')
+                    
+                }
+                spinner.classList.add('d-none')
+
+            }
+
+            spinner.classList.add('d-none')
+
+
         }
-    }
-
+    });
 
 }
 
