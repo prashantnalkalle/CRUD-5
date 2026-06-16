@@ -40,7 +40,7 @@ function gettodo(){
             todoArr = JSON.parse(xhr.response)
 
             createtodolist(todoArr.reverse())
-
+           
         }
 
         spinner.classList.add('d-none')
@@ -53,7 +53,6 @@ function gettodo(){
 gettodo()
 
 function completeIcon(status){
-    // status.toString()
     if(status.toString() == 'true'){
         return `<i type='button' class="fa-solid fa-square-check fa-2x text-success" onclick='OnIconChange(this)'></i>`;
     }else{
@@ -121,6 +120,7 @@ function onsubmit(ele){
             let res= JSON.parse(xhr.response)
 
             createnewtodo(newtodo,res)
+           
         }
 
         spinner.classList.add('d-none')
@@ -180,6 +180,13 @@ function OnEdit(ele){
             Update.classList.remove('d-none')
 
 
+
+            inputform.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+
+
         }
     spinner.classList.add('d-none')
 
@@ -225,6 +232,20 @@ function onupdate(){
             Update.classList.add('d-none')
 
          snackbar(`The TODO Item id ${updateId} is Updated Successfully!!!`,'success')
+            
+            let row = document.getElementById(updateId)
+
+
+            row.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+
+            row.classList.add('highlight');
+
+            setTimeout(() => {
+                row.classList.remove('highlight');
+            }, 4000);
 
         }
 
@@ -242,7 +263,6 @@ function onupdate(){
 
 function Onremove(ele){
     let removeId = ele.closest('tr').id
-    spinner.classList.remove('d-none')
 
 
     Swal.fire({
@@ -255,6 +275,7 @@ function Onremove(ele){
     confirmButtonText: "Yes, delete it!"
     }).then((result) => {
         if (result.isConfirmed) {
+            spinner.classList.remove('d-none')
                     
             let removeUrl = `${Base_url}/todos/${removeId}`
 
